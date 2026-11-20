@@ -553,15 +553,15 @@ body > header{ display:none; }
    Chaque case s'ouvre le jour J à minuit (heure du téléphone). */
 const CALENDRIER = {
   apercu: false,
-  test: [1], // cases ouvrables à tout moment pour tester. Remets [] avant de lui envoyer le lien.
-  evenementsTest: true, // true = chorale, renard et traîneau visibles tout de suite. Remets false avant de lui envoyer le lien.
+  test: [], // cases ouvrables à tout moment pour tester. Remets [] avant de lui envoyer le lien.
+  evenementsTest: false, // true = chorale, renard et traîneau visibles tout de suite. Remets false avant de lui envoyer le lien.
   moment: "", // vide = suit l'heure du téléphone. Pour tester : "aube", "jour", "crepuscule", "nuit" ou "nuit-tard".
   decorJour: 0, // 0 = la rue se décore selon la date. Pour tester : un jour de 1 à 24, ou 25 pour le matin de Noël.
-  enseigne: "[Nom de la boutique]", // l'enseigne de la petite boutique à droite du calendrier
-  initiales: "[S & A]", // gravées sur la plaque de la porte 24
+  enseigne: "Chestnut Tea Room", // l'enseigne de la petite boutique à droite du calendrier
+  initiales: "", // gravées sur la plaque de la porte 24 (vide = pas de plaque)
   messages: {
-    cabine: "[Ton message quand elle décroche le téléphone de la cabine]",
-    boite: "[Ton petit mot qui tombe de la boîte aux lettres]"
+    cabine: "Juste pour te dire que je pense à toi.",
+    boite: "Une lettre est arrivée pour toi : je t’aime."
   },
   /* Champs possibles pour chaque case : titre, texte, photo (chemin d'une image), audio (chemin d'un .mp3),
      bon: true (un bon à utiliser), indice (un indice de la chasse au trésor). */
@@ -570,30 +570,30 @@ const CALENDRIER = {
   titre: "Calendrier de l'Avent",
   sousTitre: "Une fenêtre s'allume chaque soir jusqu'à Noël.",
   cases: [
-    { titre:"[Titre du 1er]",  texte:"[Contenu du 1er décembre]", bon:true, indice:"[Premier indice de la chasse au trésor]" },
-    { titre:"[Titre du 2]",    texte:"[Contenu du 2 décembre]" },
-    { titre:"[Titre du 3]",    texte:"[Contenu du 3 décembre]" },
-    { titre:"[Titre du 4]",    texte:"[Contenu du 4 décembre]" },
-    { titre:"[Titre du 5]",    texte:"[Contenu du 5 décembre]" },
-    { titre:"[Titre du 6]",    texte:"[Contenu du 6 décembre]" },
-    { titre:"[Titre du 7]",    texte:"[Contenu du 7 décembre]" },
-    { titre:"[Titre du 8]",    texte:"[Contenu du 8 décembre]" },
-    { titre:"[Titre du 9]",    texte:"[Contenu du 9 décembre]" },
-    { titre:"[Titre du 10]",   texte:"[Contenu du 10 décembre]" },
-    { titre:"[Titre du 11]",   texte:"[Contenu du 11 décembre]" },
-    { titre:"[Titre du 12]",   texte:"[Contenu du 12 décembre]" },
-    { titre:"[Titre du 13]",   texte:"[Contenu du 13 décembre]" },
-    { titre:"[Titre du 14]",   texte:"[Contenu du 14 décembre]" },
-    { titre:"[Titre du 15]",   texte:"[Contenu du 15 décembre]" },
-    { titre:"[Titre du 16]",   texte:"[Contenu du 16 décembre]" },
-    { titre:"[Titre du 17]",   texte:"[Contenu du 17 décembre]" },
-    { titre:"[Titre du 18]",   texte:"[Contenu du 18 décembre]" },
-    { titre:"[Titre du 19]",   texte:"[Contenu du 19 décembre]" },
-    { titre:"[Titre du 20]",   texte:"[Contenu du 20 décembre]" },
-    { titre:"[Titre du 21]",   texte:"[Contenu du 21 décembre]" },
-    { titre:"[Titre du 22]",   texte:"[Contenu du 22 décembre]" },
-    { titre:"[Titre du 23]",   texte:"[Contenu du 23 décembre]" },
-    { titre:"[Titre du 24]",   texte:"[Contenu du 24 décembre, derrière la porte]" }
+    { titre:"Un bout de Londres pour le sapin", texte:"Ta toute première surprise : une petite décoration londonienne, à accrocher au sapin dès ce soir." },
+    { titre:"Un classique doré", texte:"Un Ferrero Rocher, rien que pour toi. Le papier doré, c’est pour le côté festif." },
+    { titre:"Le marché de Noël", texte:"Bon pour une sortie au marché de Noël, le jour de ton choix. Bonnets, vin chaud et lumières au programme.", bon:true },
+    { titre:"De quoi se réchauffer", texte:"Un sachet de chocolat chaud, pour une soirée au chaud sous le plaid." },
+    { titre:"La touche secrète", texte:"Une mignonnette de Baileys, à verser dans le chocolat chaud d’hier. Tu me remercieras." },
+    { titre:"Des pieds au chaud", texte:"Une paire de chaussettes de Noël, à enfiler tout de suite." },
+    { titre:"Contre le froid", texte:"Un Labello, parce que l’hiver ne pardonne pas les lèvres." },
+    { titre:"Comme quand on était petits", texte:"Un Kinder Surprise. Je veux savoir ce qu’il y a dedans." },
+    { titre:"Soirée détente", texte:"Un masque pour le visage, et une soirée rien que pour toi." },
+    { titre:"Petit-déjeuner au lit", texte:"Bon pour un petit-déjeuner au lit, le matin que tu veux. Tu ne bouges pas, je m’occupe de tout.", bon:true },
+    { titre:"Une tasse de thé", texte:"Un thé de Noël, à boire bien au chaud. Très british, pour aller avec la rue." },
+    { titre:"Pour tes cheveux", texte:"Une jolie pince pour tes cheveux." },
+    { titre:"Un dimanche gourmand", texte:"Un cookie, pour le goûter du dimanche." },
+    { titre:"Des mains toutes douces", texte:"Une crème pour les mains, contre le froid de décembre." },
+    { titre:"Il neige", texte:"Une boule à neige. Secoue-la, et secoue aussi ton téléphone, la rue va adorer." },
+    { titre:"Pause chocolat", texte:"Une tablette de chocolat. À partager ou pas, c’est toi qui vois." },
+    { titre:"Tente ta chance", texte:"Un ticket à gratter. Si tu gagnes, on fête ça." },
+    { titre:"Pour demain soir", texte:"Une petite boîte de Pringles, à garder pour ta soirée film." },
+    { titre:"Soirée film", texte:"Bon pour une soirée film où tu choisis le film, sans discussion possible. Le soir de ton choix.", bon:true },
+    { titre:"Pizza !", texte:"Bon pour une pizza Dadino, quand tu veux.", bon:true },
+    { titre:"Massage", texte:"Bon pour un massage de 20 minutes, à réclamer quand tu en as besoin.", bon:true },
+    { titre:"Un petit compagnon", texte:"Un porte-clés, pour avoir une surprise du calendrier toujours sur toi." },
+    { titre:"Le père Noël est en avance", texte:"Un père Noël en chocolat, pour patienter jusqu’à demain." },
+    { titre:"La dernière porte", texte:"Ta dernière surprise : un mug de Noël rien que pour toi, pour le premier chocolat chaud du réveillon et pour tous ceux de l’hiver.\n\nMerci d’avoir ouvert une fenêtre avec moi chaque jour. Joyeux Noël." }
   ]
 };
 /* =================================== */
